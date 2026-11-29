@@ -35,7 +35,7 @@ function snapshotMetadata(
     return deepFreeze(snapshot as Record<string, unknown>);
   } catch (cause) {
     throw new RuntimeError(
-      "RUNTIME_CONTEXT_NOT_FOUND",
+      "RUNTIME_CONTEXT_INVALID",
       "Task metadata must be structured-cloneable.",
       undefined,
       { cause },
