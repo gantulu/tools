@@ -1,0 +1,21 @@
+{
+  "name": "@gantulu/custom-plugin-runtime",
+  "version": "1.0.0",
+  "lock": {
+    "path": "./deno.lock",
+    "frozen": false
+  },
+  "tasks": {
+    "fmt": "deno fmt src tests",
+    "fmt:check": "deno fmt --check src tests",
+    "lint": "deno lint src tests",
+    "check": "deno check src/main.ts tests/",
+    "test": "deno test tests/"
+  },
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true
+  }
+}
