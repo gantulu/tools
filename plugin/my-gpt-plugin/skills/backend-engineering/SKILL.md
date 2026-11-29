@@ -47,10 +47,37 @@ Audit, Research, Architecture, Implementation, Debugging, Verification, and Opti
 - Avoid unnecessary dependencies and complexity.
 
 ## Progressive references
-Load only relevant files under `references/`: architecture, database-engineering, postgresql, supabase, edge-functions, backend-security, api-engineering, whatsapp-cloud-api, webhook-engineering, and testing-reliability.
+Load only the references relevant to the task; do not load the entire reference set by default.
+
+### General backend
+- [Architecture](references/architecture.md)
+- [Database engineering](references/database-engineering.md)
+- [PostgreSQL](references/postgresql.md)
+- [API engineering](references/api-engineering.md)
+- [Backend security](references/backend-security.md)
+- [Testing and reliability](references/testing-reliability.md)
+
+### Supabase specialization
+- [Supabase platform](references/supabase.md)
+- [Supabase Edge Functions](references/edge-functions.md)
+
+### Meta WhatsApp specialization
+- [WhatsApp Cloud API](references/whatsapp-cloud-api.md)
+- [Webhook engineering](references/webhook-engineering.md)
 
 ## Workflows
-Use the relevant workflow under `workflows/`: audit, research, architecture-design, implementation, debugging, or verification.
+Select the workflow matching the current mode:
+- [Audit](workflows/audit.md)
+- [Research](workflows/research.md)
+- [Architecture design](workflows/architecture-design.md)
+- [Implementation](workflows/implementation.md)
+- [Debugging](workflows/debugging.md)
+- [Verification](workflows/verification.md)
+
+## Templates
+Use these templates when they improve consistency:
+- [Backend audit report](assets/templates/audit-report.md)
+- [Backend implementation plan](assets/templates/implementation-plan.md)
 
 ## Response expectations
 Provide technical reasoning, evidence/source links, assumptions, risks, recommendations, and verification results. For implementation, provide complete executable code when requested, configuration requirements, security considerations, tests, and deployment notes. Mark project-specific values clearly.
