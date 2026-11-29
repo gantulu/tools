@@ -55,3 +55,21 @@ Deno.test("logger redacts sensitive attribute keys recursively", () => {
   assert(nested.api_key === "[REDACTED]", "nested API key should be redacted");
   assert(nested.safe === "visible", "non-sensitive values should remain");
 });
+
+Deno.test("task metadata is cloned and deeply frozen", () => {
+  const manager = new RuntimeContextManager();
+  const source = { nested: { label: "before" } };
+  const context = manager.create("metadata-task", source);
+
+  source.nested.label = "after";
+  const nested = context.metadata.nested as { label: string };
+
+  assert(nested.label === "before", "context metadata must not share caller-owned objects");
+  let mutationRejected = false;
+  try {
+    nested.label = "mutated";
+  } catch {
+    mutationRejected = true;
+  }
+  assert(mutationRejected || nested.label === "before", "nested metadata must remain immutable");
+});
