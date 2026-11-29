@@ -42,12 +42,17 @@ export class RuntimeLogger {
     attributes: Readonly<Record<string, unknown>> = {},
   ): void {
     const safeAttributes = redact(attributes, new WeakSet<object>()) as Record<string, unknown>;
-    this.sink(Object.freeze({
+    const record = Object.freeze({
       timestamp: this.clock().toISOString(),
       level,
       event,
       attributes: Object.freeze(safeAttributes),
-    }));
+    });
+    try {
+      this.sink(record);
+    } catch {
+      // Observability failures must not change runtime control flow.
+    }
   }
 
   debug(event: string, attributes?: Readonly<Record<string, unknown>>): void {
