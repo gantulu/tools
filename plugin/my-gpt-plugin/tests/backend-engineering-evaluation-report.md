@@ -57,7 +57,7 @@ The skill content provides explicit guidance for all twelve defined scenarios. T
 - Skill name matches the directory name.
 - All 19 files in the Backend Engineering skill directory were fetched successfully.
 - The evaluation matrix, README, manifest, global instructions, and three existing skills were fetched successfully.
-- Feature branch compare: 22 commits ahead of `main`, 0 behind before this evaluation correction; the evaluation correction adds one further commit on the feature branch.
+- Feature branch compare at evaluation start: 22 commits ahead of `main`, 0 behind. The progressive-disclosure correction and this report add two commits; final branch status is verified separately below.
 - No changes were made to `main`.
 
 ## Limitations and follow-up
