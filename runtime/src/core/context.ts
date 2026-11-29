@@ -12,6 +12,37 @@ interface ManagedTaskContext {
   readonly controller: AbortController;
 }
 
+function deepFreeze<T>(value: T, seen = new WeakSet<object>()): T {
+  if (value === null || typeof value !== "object") return value;
+  const objectValue = value as object;
+  if (seen.has(objectValue)) return value;
+  seen.add(objectValue);
+
+  for (const child of Object.values(objectValue)) {
+    deepFreeze(child, seen);
+  }
+  return Object.freeze(value);
+}
+
+function snapshotMetadata(
+  metadata: Readonly<Record<string, unknown>>,
+): Readonly<Record<string, unknown>> {
+  try {
+    const snapshot: unknown = structuredClone(metadata);
+    if (snapshot === null || typeof snapshot !== "object" || Array.isArray(snapshot)) {
+      throw new TypeError("Task metadata must be a plain object.");
+    }
+    return deepFreeze(snapshot as Record<string, unknown>);
+  } catch (cause) {
+    throw new RuntimeError(
+      "RUNTIME_CONTEXT_NOT_FOUND",
+      "Task metadata must be structured-cloneable.",
+      undefined,
+      { cause },
+    );
+  }
+}
+
 export class RuntimeContextManager {
   readonly #contexts = new Map<string, ManagedTaskContext>();
 
@@ -19,8 +50,8 @@ export class RuntimeContextManager {
     taskId: string,
     metadata: Readonly<Record<string, unknown>> = {},
   ): RuntimeTaskContext {
-    if (!taskId.trim()) {
-      throw new RuntimeError("RUNTIME_CONTEXT_NOT_FOUND", "taskId must be a non-empty string.");
+    if (!taskId.trim() || taskId.trim() !== taskId) {
+      throw new RuntimeError("RUNTIME_CONTEXT_NOT_FOUND", "taskId must be a trimmed, non-empty string.");
     }
     if (this.#contexts.has(taskId)) {
       throw new RuntimeError(
@@ -35,7 +66,7 @@ export class RuntimeContextManager {
       taskId,
       createdAt: Date.now(),
       signal: controller.signal,
-      metadata: Object.freeze({ ...metadata }),
+      metadata: snapshotMetadata(metadata),
     });
     this.#contexts.set(taskId, { context, controller });
     return context;
