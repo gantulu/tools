@@ -21,7 +21,7 @@ function deepFreeze<T>(value: T, seen = new WeakSet<object>()): T {
   for (const child of Object.values(objectValue)) {
     deepFreeze(child, seen);
   }
-  return Object.freeze(value);
+  return Object.freeze(value) as T;
 }
 
 function snapshotMetadata(
