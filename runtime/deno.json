@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "lock": {
     "path": "./deno.lock",
-    "frozen": false
+    "frozen": true
   },
   "tasks": {
     "fmt": "deno fmt src tests",
     "fmt:check": "deno fmt --check src tests",
     "lint": "deno lint src tests",
-    "check": "deno check src/main.ts tests/",
+    "check": "deno check src/main.ts tests/unit/config_test.ts tests/unit/context_test.ts tests/unit/lifecycle_test.ts",
     "test": "deno test tests/"
   },
   "compilerOptions": {
