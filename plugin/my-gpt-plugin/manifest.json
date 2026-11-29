@@ -2,8 +2,8 @@
   "id": "my-gpt-plugin",
   "name": "My GPT Plugin",
   "version": "0.1.0",
-  "status": "scaffold",
-  "description": "Starter manifest for a modular GPT plugin.",
+  "status": "modular",
+  "description": "Modular GPT plugin with Backend Engineering skill support.",
   "entrypoints": {
     "instructions": "instructions/system.md",
     "skills": "skills/"
